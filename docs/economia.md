@@ -1,3 +1,24 @@
+---
+producto: Historia Veterinaria
+slug: historia-veterinaria
+estado: apuesta
+precio: 29000
+moneda: COP
+cobro: mensual
+clientes_pagos: 0
+mrr: 0
+costo_fijo_mes_usd: 0.37
+margen_cliente: 27465
+equilibrio_clientes: 1
+primer_salto: "7 clientes (Resend 3000/mes)"
+escala:
+  - { clientes: 1, ingresos: 29000, comisiones: 1137, infra: 1466, margen: 26397, horas: 0.8 }
+  - { clientes: 10, ingresos: 290000, comisiones: 11368, infra: 74628, margen: 204004, horas: 7.8 }
+  - { clientes: 100, ingresos: 2900000, comisiones: 113680, infra: 153336, margen: 2632984, horas: 78.3 }
+  - { clientes: 1000, ingresos: 29000000, comisiones: 1136800, infra: 1597309, margen: 26265891, horas: 783.4 }
+revisado: 2026-12-08
+---
+
 # Economía — Historia Veterinaria (plantilla gratis a gestor)
 
 - Estado: apuesta de 14 días
