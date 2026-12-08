@@ -64,6 +64,25 @@
 - **Punto de equilibrio = COP 6.000 ÷ 27.465 = 1 cliente pago** (0,22 redondeado hacia arriba).
 - Clientes y MRR actuales: sin dato verificado en las fuentes leídas; supuesto 0 pagos.
 
+- Verificación por escala (7b): el punto de equilibrio sigue en 1 cliente pago con el fijo prorrateado (USD 0,37) y con los usuarios gratis dentro del free tier compartido; el margen total con 1 cliente es COP 26.397. El costo fijo de la sección 4 (que cargaba dominio y registro enteros) es un tope conservador, no una suma de la flota.
+- Lectura: el primer salto de costo aparece con 7 clientes pagos (Resend (3.000/mes)). Con 100 clientes el soporte implica 78 horas al mes (con 567 usuarios gratis), cerca de 0,5 jornadas de 160 horas: el cuello de botella es el tiempo de Josse, no la infraestructura.
+
+## 7b. Escala
+Los free tiers son de la flota, no del producto: los límites y saltos de plan salen de
+`projects/geosdata/infra/COSTOS-COMPARTIDOS.md` (consultado 2026-12-08). Este producto se calcula solo, con el resto de la flota en su nivel actual; las tablas de distintos productos no se suman.
+
+| Clientes pagos | Usuarios gratis (por conversión) | Costo infra/mes (con saltos de plan) | Comisiones | Horas de soporte/mes | Margen total/mes |
+|---|---|---|---|---|---|
+| 1 | 6 | USD 0,4 (COP 1.466) | COP 1.137 | 0,8 | COP 26.397 |
+| 10 | 57 | USD 18,7 (COP 74.628) | COP 11.368 | 7,8 | COP 204.004 |
+| 100 | 567 | USD 38,3 (COP 153.336) | COP 113.680 | 78,3 | COP 2.632.984 |
+| 1.000 | 5.667 | USD 399,3 (COP 1.597.309) | COP 1.136.800 | 783,4 | COP 26.265.891 |
+
+- Supuestos: conversión gratis a pago 15 % (Probeta calibrado a COP 29.000); usuarios gratis = clientes × (1 − c) ÷ c. Un usuario gratis consume el 20 % de lo que consume un cliente pago (supuesto: la prueba de 14 días usa cerca del 50 % y el gratis permanente cerca del 5 %). Consumo por cliente pago: 100 pedidos al día (3.000 al mes) y 200 correos al mes; se supone proyecto Neon propio (ADR-012) porque en geosdata-platform suspendería también auth y billing. Soporte: 0,50 h por cliente pago al mes y 0,05 h por usuario gratis (supuestos); la tarifa de tiempo de Josse es 0 por decisión, se reportan solo horas. Comisión: link de pago de MercadoPago, 3,92 % efectivo, sin IVA al cliente.
+- Costo infra = fijo prorrateado (dominio, Artifact Registry y Secret Manager de la flota ÷ 17 productos = USD 0,37) más consumo por encima del free tier compartido. Sustituye al costo variable de la sección 5, que valoraba cada pedido a tarifa de pago aunque cayera en el free tier.
+- Saltos incluidos: (1) Neon: el proyecto propio supera 100 CU-h (unas 400 horas despierto a 0,25 CU) desde 57 clientes; en el plan Free se suspende, así que hay que pasar la organización a Launch (USD 0,106 por CU-h, sin CU-h incluidas). Se atribuye el consumo del proyecto más la parte proporcional del consumo de toda la flota que deja de ser gratis: 48 % con 100 clientes. (2) Resend: desde 7 clientes (con sus usuarios gratis) la flota pasa de 3.000 correos al mes y de 100 al día; plan Pro USD 20 por 50.000 y USD 0,90 por 1.000 adicionales. Se atribuye por participación en los correos de la flota: 99 % con 100 clientes (base de otros servicios supuesta en 400 al mes). (3) Cloud Run: desde 268 clientes se acaba el margen de vCPU-s del free tier de la flota (unos 1,7 millones de pedidos adicionales al mes); después es lineal, USD 2,93 por millón de pedidos (tarifa de memoria, no verificada).
+- Regla de sanidad: el punto de equilibrio sale en 1 o 2 clientes, así que esta tabla es obligatoria antes de recomendar. Si las 4 apuestas crecen a la vez, cada salto de flota se reparte entre ellas y llega antes (los umbrales son por usuarios de toda la flota).
+
 ## 8. Apuesta o corte
 - Corte (PIVOTES.md, LOCKS-20260507-01): 12 a 20 páginas SEO por especie y formato más una en inglés. Menos de 100 historias generadas o menos de 3 registros con páginas indexadas, congelar; 100 a 500 o 3 a 9, repetir; más de 500 o 10 registros, o un pago, profundizar.
 - Antes de lanzar: citar la norma (verificar Comvezcol y Ley 576 de 2000), garantía de exportación, capturas reales, aclarar recordatorios.
