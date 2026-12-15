@@ -17,3 +17,12 @@ Protocolo: `docs/status-protocol.md` del vault. Origen: triage de proyectos `F:\
 - verified: 2026-11-18
 - evidence: Live: historia-veterinaria.geosdata.com 200, sin canal definido
 - verify: `curl -s -o /dev/null -w '%{http_code}' https://historia-veterinaria.geosdata.com`
+
+## T-003 · Ficha de ejemplo y exportación editable
+- status: done
+- owner: codex
+- verified: 2026-12-15
+- evidence: Implementación local en Chromium a 390 y 1440 px. Dos descargas .doc por tamaño, con tildes, entrada escapada, rechazo de ficha parcial sin paciente y confirmación de reemplazo. Se conservó la plantilla vacía. Sin ejecutar Microsoft Word. Sin despliegue.
+- verify: `git grep -F 'id="example"' -- site/src/pages/generador-historia-clinica-veterinaria.astro`
+- machine: personal
+- ramas: historia-veterinaria@feat/primer-uso-20261215

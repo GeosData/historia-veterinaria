@@ -60,6 +60,10 @@ const areas = [
     </header>
 
     <div class="gen__grid">
+      <aside class="card">
+        <button class="btn btn-tint" type="button" id="example">Probar con una ficha ficticia</button>
+        <p id="feedback" role="status">La ficha se prepara en este navegador. Descarga el archivo antes de salir. La app se abre aparte y no recibe tus datos.</p>
+      </aside>
       <form id="hc-form" class="gen__form">
         {fields.map((group) => (
           <fieldset class="card">
@@ -104,7 +108,7 @@ const areas = [
             Cuando quieras guardar el historial, ver consultas anteriores y recibir el
             recordatorio de revacunación, entra a la app.
           </p>
-          <a class="btn btn-tint" href="/app">Conocer la app</a>
+          <a class="btn btn-tint" href="/app/" target="_blank" rel="noopener noreferrer">Conocer la app ↗</a>
         </div>
       </aside>
     </div>
@@ -126,7 +130,7 @@ const areas = [
   }
 
   function row(name: string): string {
-    const v = value(name) || "—";
+    const v = (value(name) || "—").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     return `<tr><td class="k">${labels[name]}</td><td>${v.replace(/\n/g, "<br>")}</td></tr>`;
   }
 
@@ -162,19 +166,51 @@ const areas = [
     </body></html>`;
   }
 
+  const feedback = document.getElementById("feedback")!;
+  const patient = form.querySelector<HTMLInputElement>('[name="paciente"]')!;
+  form.addEventListener("submit", (event) => event.preventDefault());
+  form.addEventListener("input", () => {
+    feedback.textContent = "Cambios en la ficha. Descarga una nueva copia para conservarlos.";
+    patient.setCustomValidity("");
+  });
+  form.addEventListener("reset", () => {
+    patient.setCustomValidity("");
+    feedback.textContent = "Ficha vacía.";
+  });
+  document.getElementById("example")?.addEventListener("click", () => {
+    const populated = Array.from(new FormData(form).values()).some(v => String(v).trim());
+    if (populated && !confirm("¿Reemplazar los datos de la ficha por el ejemplo ficticio?")) return;
+    form.reset();
+    const sample: Record<string,string> = {
+      clinica: "Clínica de ejemplo", mvz: "Andrea Pérez (ficticia)", fecha: "2026-12-15",
+      propietario: "José Peña (ficticio)", paciente: "Canela", especie: "Canina",
+      raza: "Mestiza", sexo: "Hembra", edad: "3 años", peso: "12", color: "Café",
+    };
+    for (const [name, text] of Object.entries(sample)) {
+      (form.elements.namedItem(name) as HTMLInputElement).value = text;
+    }
+    form.querySelector("textarea")!.value = "Ejemplo ficticio · revisión de rutina.";
+    feedback.textContent = "Ejemplo ficticio cargado. Puedes editarlo, descargarlo o limpiar la ficha.";
+    patient.focus();
+  });
+
   function slug(): string {
     const p = value("paciente").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     return p ? `historia-clinica-${p}` : "historia-clinica-veterinaria";
   }
 
   document.getElementById("download")?.addEventListener("click", () => {
+    const populated = Array.from(new FormData(form).values()).some(v => String(v).trim());
+    patient.setCustomValidity(populated && !patient.value.trim() ? "Escribe el nombre del paciente para identificar la ficha." : "");
+    if (!form.reportValidity()) return;
     const blob = new Blob(["﻿", buildDoc()], { type: "application/msword" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = `${slug()}.doc`;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    feedback.textContent = "Descarga preparada. Si corriges un dato, descarga la nueva versión.";
   });
 
   document.getElementById("clear")?.addEventListener("click", () => {
