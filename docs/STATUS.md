@@ -22,7 +22,8 @@ Protocolo: `docs/status-protocol.md` del vault. Origen: triage de proyectos `F:\
 - status: done
 - owner: codex
 - verified: 2026-12-15
-- evidence: Implementación local en Chromium a 390 y 1440 px. Dos descargas .doc por tamaño, con tildes, entrada escapada, rechazo de ficha parcial sin paciente y confirmación de reemplazo. Se conservó la plantilla vacía. Sin ejecutar Microsoft Word. Sin despliegue.
+- evidence: Implementación local en Chromium a 390 y 1440 px. Dos descargas .doc por tamaño, con tildes, entrada escapada, rechazo de ficha parcial sin paciente y confirmación de reemplazo. Se conservó la plantilla vacía. Sin ejecutar Microsoft Word. 2026-12-18: fusionado a main (4e9bfe8); make deploy-web falló por memoria agotada en JOSSEPC (VirtualAlloc failed), producción sigue con la versión anterior.
+- plan: correr `make deploy-web` con RAM libre y comprobar que el generador en vivo contiene id="example" y que /app/ sigue sirviendo el acceso
 - verify: `git grep -F 'id="example"' -- site/src/pages/generador-historia-clinica-veterinaria.astro`
 - machine: personal
 - ramas: historia-veterinaria@feat/primer-uso-20261215
