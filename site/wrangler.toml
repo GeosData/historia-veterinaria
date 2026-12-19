@@ -1,0 +1,7 @@
+name = "historia-veterinaria"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-08-10"
+
+[[analytics_engine_datasets]]
+binding = "ANALYTICS"
+dataset = "jotive_fleet_pageviews"
