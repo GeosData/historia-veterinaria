@@ -26,3 +26,10 @@ Protocolo: `docs/status-protocol.md` del vault. Origen: triage de proyectos `F:\
 - verify: `git grep -F 'id="example"' -- site/src/pages/generador-historia-clinica-veterinaria.astro`
 - machine: personal
 - ramas: historia-veterinaria@feat/primer-uso-20261215
+
+## T-004 · Registro de visitas
+- status: done
+- owner: claude
+- verified: 2026-12-19
+- evidence: Middleware con filtro de bots hacia jotive_fleet_pageviews, proyecto historia-veterinaria. Cubre el sitio y /app/. Visitas de prueba recibidas en el dataset el 2026-12-19 22:02 UTC. Datos desde esa fecha.
+- verify: `grep -c writeDataPoint site/functions/_middleware.ts`
