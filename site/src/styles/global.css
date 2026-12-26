@@ -12,6 +12,8 @@
   --ink: #16201b;
   --ink-soft: #4a5852;
   --line: #dde3df;
+  --field-line: #7c8a83;
+  --error: #a3341f;
 
   --font-body: "Hanken Grotesk Variable", system-ui, sans-serif;
   --font-display: "Schibsted Grotesk Variable", var(--font-body);

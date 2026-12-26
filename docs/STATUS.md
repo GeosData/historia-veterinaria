@@ -33,3 +33,13 @@ Protocolo: `docs/status-protocol.md` del vault. Origen: triage de proyectos `F:\
 - verified: 2026-12-19
 - evidence: Middleware con filtro de bots hacia jotive_fleet_pageviews, proyecto historia-veterinaria. Cubre el sitio y /app/. Visitas de prueba recibidas en el dataset el 2026-12-19 22:02 UTC. Datos desde esa fecha.
 - verify: `grep -c writeDataPoint site/functions/_middleware.ts`
+
+## T-005 · Formulario de contacto conectado al CRM
+- status: in-progress
+- owner: claude
+- verified: 2026-12-26
+- pedido: «procede con el formulario y registra los cuatro proyectos»
+- sesion: claude 4b4a23d4
+- entra: formulario en la portada, aviso de datos en `/privacidad/`, enlaces en el pie. No entra: otras páginas ni la app.
+- evidence: pendiente
+- verify: `python site/tests/contact_form.py` tras `npm run build` en `site/`

@@ -52,6 +52,7 @@ const canonical = new URL(normalized, Astro.site).href;
         <p class="muted">
           Basado en el formato de historia clínica y consentimiento de COMVEZCOL (Ley 576, art. 27).
         </p>
+        <p class="site-foot__links"><a href="/#contacto">Escríbenos</a> · <a href="/privacidad/">Cómo tratamos tus datos</a></p>
       </div>
     </footer>
 
@@ -99,6 +100,7 @@ const canonical = new URL(normalized, Astro.site).href;
         font-size: 0.9rem;
       }
       .site-foot p { margin: 0 0 0.5rem; }
+      .site-foot__links a { display: inline-block; padding: 0.5rem 0; }
       @media (max-width: 640px) {
         .site-head__nav a:not(.btn) { display: none; }
       }

@@ -1,0 +1,177 @@
+---
+const endpoint = "https://crm.geosdata.com/api/leads/capture";
+const product = "dd649c8047d14d0ca1d01caf2c5552dd";
+const whatsapp = "https://wa.me/573156189586?text=Hola,%20tengo%20una%20pregunta%20sobre%20Historia%20Veterinaria";
+---
+
+<section id="contacto" class="wrap contact">
+  <div class="contact__intro">
+    <h2>¿Te falta algo para usarla en tu clínica?</h2>
+    <p class="muted">
+      Cuéntanos qué necesitas o qué no te funcionó. Lo lee quien construye la herramienta
+      y te responde al correo que dejes.
+    </p>
+    <p class="muted">
+      ¿Prefieres chatear? <a href={whatsapp} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>.
+    </p>
+  </div>
+
+  <div class="card">
+    <form id="contact-form" method="post" data-endpoint={endpoint} data-product={product}>
+      <noscript>
+        <p>Este formulario necesita JavaScript. Escríbenos a <a href="mailto:hola@geosdata.com">hola@geosdata.com</a>.</p>
+      </noscript>
+      <fieldset id="contact-fields" disabled>
+        <label class="field">
+          <span>Tu nombre (opcional)</span>
+          <input type="text" name="name" maxlength="120" autocomplete="name" />
+        </label>
+        <label class="field">
+          <span>Tu correo</span>
+          <input type="email" name="email" maxlength="254" autocomplete="email" pattern="[^@ ]+@[^@ ]+[.][^@ .]+" title="Escribe el correo completo, por ejemplo nombre@clinica.com" required />
+        </label>
+        <label class="field">
+          <span>¿Qué necesitas?</span>
+          <textarea name="message" rows="5" maxlength="4000" required aria-describedby="contact-hint"></textarea>
+        </label>
+        <p id="contact-hint" class="muted contact__hint">No incluyas datos de tus pacientes ni de sus dueños.</p>
+        <p id="contact-error" class="contact__error" role="alert" hidden>
+          <span id="contact-reason"></span>
+          <a id="contact-chat" href={whatsapp} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+        </p>
+        <button id="contact-send" class="btn btn-primary" type="submit">Enviar mensaje</button>
+        <p class="muted contact__legal">
+          Al enviar autorizas a GeosData a usar estos datos solo para responderte.
+          <a href="/privacidad/">Cómo los tratamos</a>.
+        </p>
+      </fieldset>
+    </form>
+    <div id="contact-done" tabindex="-1" hidden>
+      <h3>Recibimos tu mensaje</h3>
+      <p class="muted">Te responderemos a <strong id="contact-email"></strong>.</p>
+      <button id="contact-again" class="btn btn-tint" type="button">Enviar otro mensaje</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement;
+  const fields = document.getElementById("contact-fields") as HTMLFieldSetElement;
+  const send = document.getElementById("contact-send") as HTMLButtonElement;
+  const error = document.getElementById("contact-error")!;
+  const reasonText = document.getElementById("contact-reason")!;
+  const chat = document.getElementById("contact-chat")!;
+  const email = form.elements.namedItem("email") as HTMLInputElement;
+  const done = document.getElementById("contact-done")!;
+  const text = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).value.trim();
+
+  const BAD_EMAIL = "Revisa el correo: parece incompleto.";
+  const REASONS: Record<number, string> = {
+    400: BAD_EMAIL,
+    429: "Ya recibimos varios mensajes en poco tiempo. Intenta de nuevo en una hora.",
+  };
+  const FALLBACK = "No se pudo enviar. Tu mensaje sigue aquí, intenta de nuevo.";
+  const UNKNOWN = "Se cortó la conexión. No sabemos si llegó tu mensaje, intenta de nuevo.";
+
+  async function deliver(): Promise<string | null> {
+    try {
+      const res = await fetch(form.dataset.endpoint!, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-product-key": form.dataset.product! },
+        body: JSON.stringify({ name: text("name"), email: text("email"), message: text("message"), source: "sitio: inicio" }),
+        signal: AbortSignal.timeout(20000),
+      });
+      return res.ok ? null : (REASONS[res.status] ?? FALLBACK);
+    } catch {
+      return UNKNOWN;
+    }
+  }
+
+  fields.disabled = false;
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = form.elements.namedItem("message") as HTMLTextAreaElement;
+    message.setCustomValidity(text("message") ? "" : "Cuéntanos qué necesitas.");
+    if (!form.reportValidity()) return;
+    error.hidden = true;
+    email.removeAttribute("aria-invalid");
+    email.removeAttribute("aria-describedby");
+    send.textContent = "Enviando…";
+    const pending = deliver();
+    fields.disabled = true;
+    const reason = await pending;
+    fields.disabled = false;
+    send.textContent = "Enviar mensaje";
+    if (reason) {
+      reasonText.textContent = reason;
+      chat.hidden = reason === BAD_EMAIL;
+      error.hidden = false;
+      if (reason === BAD_EMAIL) {
+        email.setAttribute("aria-invalid", "true");
+        email.setAttribute("aria-describedby", "contact-reason");
+        email.focus();
+      } else {
+        send.focus();
+      }
+      return;
+    }
+    document.getElementById("contact-email")!.textContent = text("email");
+    form.reset();
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
+
+  form.addEventListener("input", (event) => {
+    if (event.target instanceof HTMLTextAreaElement) event.target.setCustomValidity("");
+  });
+
+  document.getElementById("contact-again")!.addEventListener("click", () => {
+    done.hidden = true;
+    form.hidden = false;
+    (form.elements.namedItem("message") as HTMLTextAreaElement).focus();
+  });
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 2.5rem;
+    align-items: start;
+    padding-top: 4rem;
+    scroll-margin-top: 4rem;
+  }
+  .contact__intro a, .contact__legal a { color: var(--pine-700); font-weight: 600; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 1rem; }
+  .field { display: grid; gap: 0.35rem; }
+  .field span { font-size: 0.95rem; font-weight: 600; }
+  input, textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--field-line);
+    border-radius: 10px;
+    background: var(--paper-2);
+    color: var(--ink);
+    font: inherit;
+  }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--pine-500); outline-offset: 1px; }
+  .btn { justify-self: start; min-height: 3rem; }
+  .btn:focus-visible { outline-color: var(--pine-700); }
+  fieldset:disabled { opacity: 0.65; }
+  fieldset:disabled .btn { cursor: progress; }
+  .contact__hint { margin: -0.5rem 0 0; font-size: 0.9rem; }
+  .contact__legal { margin: 0; font-size: 0.9rem; }
+  .contact__error { margin: 0; color: var(--error); font-weight: 600; }
+  .contact__error a { color: var(--error); }
+  input[aria-invalid="true"] { border-color: var(--error); }
+  #contact-done:focus { outline: none; }
+  #contact-done strong { overflow-wrap: anywhere; }
+
+  @media (max-width: 820px) {
+    .contact { grid-template-columns: 1fr; gap: 1.25rem; }
+  }
+</style>

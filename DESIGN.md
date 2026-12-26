@@ -10,6 +10,8 @@ colors:
   accent-ink: "#1c3a2e"    # --pine-700 (hover/text-on-tint)
   accent-soft: "#eef4f0"   # --pine-50
   accent-soft-2: "#6ba585" # --pine-300 (focus ring)
+  field-line: "#7c8a83"    # --field-line
+  error: "#a3341f"         # --error
 typography:
   sans:
     fontFamily: "Hanken Grotesk Variable, system-ui, sans-serif"
@@ -61,6 +63,8 @@ Producto de nicho (veterinarias pequeñas, Colombia): identidad "clínico pero c
 - **`accent-ink`** (`#1c3a2e`, pine-700): hover de `.btn-primary`, texto sobre `accent-soft` en callouts numerados. Contraste vs blanco aún mayor que `accent` — pasa AA sin problema.
 - **`accent-soft`** (`#eef4f0`, pine-50): fondo de `.btn-tint`, callouts (`.hero__panel`, cajas de tip), badges numerados. Nunca como fondo de texto blanco (es un tint claro, no un accent sólido).
 - **`accent-soft-2`** (`#6ba585`, pine-300): solo como `outline`/anillo de `:focus` en inputs (`generador-*.astro`). No usar como fondo de botón ni texto (contraste insuficiente sobre paper/blanco para texto normal).
+- **`field-line`** (`#7c8a83`): borde de los campos del formulario de contacto (radio 10px, foco `pine-500`); supera 3:1 sobre blanco, `line` no.
+- **`error`** (`#a3341f`): texto de error de un formulario, siempre con la frase que dice qué hacer. Sobre blanco supera 4.5:1.
 - **`line`** (`#dde3df`): bordes de cards e inputs. No usar como texto ni fondo.
 
 ## Typography

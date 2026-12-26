@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Cómo tratamos los datos del formulario — Historia Clínica Veterinaria"
+  description="Qué datos recibe el formulario de contacto de Historia Clínica Veterinaria, para qué se usan, dónde se guardan y cómo pedir que se borren."
+  path="/privacidad"
+>
+  <article class="wrap legal">
+    <h1>Cómo tratamos tus datos</h1>
+    <p class="muted">Última actualización: 26 de diciembre de 2026.</p>
+    <p>
+      Esta página cubre el formulario de contacto y las visitas a este sitio. Lo opera GeosData,
+      un estudio en Colombia.
+    </p>
+
+    <h2>Si nos escribes por el formulario</h2>
+    <p>
+      Recibimos tu correo, tu mensaje y, si lo pones, tu nombre. Los usamos solo para leer lo que
+      necesitas y responderte. No los vendemos ni te suscribimos a ninguna lista.
+    </p>
+    <p>
+      Se guardan en la herramienta interna de contactos de GeosData, alojada en servidores de
+      Cloudflare y Neon fuera de Colombia. Solo GeosData los lee.
+    </p>
+    <p>No incluyas en el mensaje datos de tus pacientes ni de sus dueños.</p>
+
+    <h2>Si usas los generadores sin cuenta</h2>
+    <p>
+      La historia clínica, el consentimiento y el carnet se arman en tu navegador. Lo que escribes
+      ahí no se envía a GeosData.
+    </p>
+
+    <h2>Visitas</h2>
+    <p>
+      Contamos las páginas vistas: guardamos la ruta y un identificador corto calculado a partir de
+      la dirección IP y del navegador. No instalamos cookies para eso.
+    </p>
+
+    <h2>Qué puedes pedir</h2>
+    <p>
+      Puedes conocer, corregir o borrar lo que nos enviaste, y retirar tu autorización cuando quieras.
+      Escribe a <a href="mailto:hola@geosdata.com">hola@geosdata.com</a> desde el mismo correo que dejaste.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .legal { padding-top: 3rem; }
+  .legal > * { max-width: 65ch; }
+  .legal h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .legal h2 { font-size: 1.35rem; margin-top: 2.25rem; }
+  .legal a { color: var(--pine-700); font-weight: 600; }
+</style>
