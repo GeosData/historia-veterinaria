@@ -35,11 +35,11 @@ Protocolo: `docs/status-protocol.md` del vault. Origen: triage de proyectos `F:\
 - verify: `grep -c writeDataPoint site/functions/_middleware.ts`
 
 ## T-005 · Formulario de contacto conectado al CRM
-- status: in-progress
+- status: done
 - owner: claude
 - verified: 2026-12-26
 - pedido: «procede con el formulario y registra los cuatro proyectos»
 - sesion: claude 4b4a23d4
 - entra: formulario en la portada, aviso de datos en `/privacidad/`, enlaces en el pie. No entra: otras páginas ni la app.
-- evidence: pendiente
+- evidence: 4ee67dd publicado el 2026-12-26 (Pages 0856f7c8); prueba ok en escritorio, móvil y sin JavaScript; solution-reviewer y ui-reviewer atendidos; envío real desde el sitio con 200, contacto en el CRM y alerta en JChannel a las 08:57:41. Astro 4 quita las barras invertidas de `pattern` al compilar: se escribe con `[.]`
 - verify: `python site/tests/contact_form.py` tras `npm run build` en `site/`
